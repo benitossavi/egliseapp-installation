@@ -34,7 +34,7 @@ Tous les autres appareils (téléphones, tablettes, autres PC) l'ouvrent avec un
 |---|---|
 | **Un PC Windows** | Windows 10 ou 11, **64 bits**. 8 Go de mémoire conseillés (4 Go minimum), 10 Go d'espace libre. |
 | **Un compte administrateur Windows** | Le setup doit être lancé « en tant qu'administrateur ». |
-| **Une connexion Internet** | Stable pendant l'installation et pendant l'utilisation. |
+| **Une connexion Internet** | Stable pendant l'installation (le setup télécharge environ **450 Mo** : PostgreSQL, .NET, Tailscale) et pendant l'utilisation. |
 | **L'adresse e-mail de l'église** | Gmail, Outlook… **et son mot de passe** : le compte Tailscale de l'église est créé avec elle. |
 | **Du temps** | 30 à 45 minutes, sans éteindre le PC. |
 
@@ -89,7 +89,8 @@ Tous les autres appareils (téléphones, tablettes, autres PC) l'ouvrent avec un
      (utilisateur `postgres`). Le setup le vérifie tout de suite.
 6. Cliquez sur **Installer**.
 
-Le setup installe alors, tout seul :
+Le setup **télécharge** d'abord les logiciels nécessaires, avec une barre de progression
+(plusieurs minutes selon la connexion). Il les installe ensuite, tout seul :
 - **PostgreSQL** (la base de données), s'il est absent ;
 - le **moteur .NET** nécessaire à l'application ;
 - **Tailscale** (l'accès Internet) ;
@@ -184,6 +185,7 @@ elles s'installent ensuite toutes seules, avec une sauvegarde préalable de la b
 | Problème | Que faire |
 |---|---|
 | « Windows a protégé votre ordinateur » | *Informations complémentaires* > *Exécuter quand même*. |
+| « Le téléchargement des logiciels nécessaires a échoué » | Vérifiez la connexion, puis cliquez à nouveau sur **Installer**. Connexion trop faible : demandez à l'éditeur les fichiers à placer dans un dossier `Prerequis`, à côté du setup ; ils sont alors utilisés sans téléchargement. |
 | « La préparation de la base de données a échoué » | Prenez une **photo du message complet** (il contient la fin du journal) et envoyez-la à l'éditeur. |
 | Mot de passe PostgreSQL refusé | Si PostgreSQL était déjà installé, il faut **son** mot de passe actuel. Sinon, relancez le setup. |
 | Le setup dit que Tailscale est connecté au **mauvais compte** | Acceptez de recommencer, déconnectez l'autre compte dans le navigateur, puis connectez-vous avec l'e-mail de l'église. |
