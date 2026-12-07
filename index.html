@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgliseApp — Installation</title>
+<meta name="description" content="Installer EgliseApp, application de gestion d'église : guides et téléchargements.">
+<style>
+:root{--bleu:#13235b;--bleu2:#1f3a93;--or:#c9a227;--fond:#f5f6fa;--texte:#1d2233;--gris:#5b6275;--bord:#dde1ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6}
+header{background:var(--bleu);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.barre{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap}
+.marque{font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:.3px}
+.marque span{color:var(--or)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#dfe5ff;text-decoration:none;padding:7px 14px;border-radius:6px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a.actif{background:var(--or);color:var(--bleu);font-weight:600}
+main{max-width:1100px;margin:28px auto;padding:0 20px}
+article{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:32px 40px;box-shadow:0 2px 10px rgba(19,35,91,.06)}
+h1{color:var(--bleu);font-size:2rem;margin-top:0;border-bottom:3px solid var(--or);padding-bottom:10px}
+h2{color:var(--bleu2);margin-top:2.2em;padding-bottom:6px;border-bottom:1px solid var(--bord);scroll-margin-top:80px}
+h3{color:var(--bleu);scroll-margin-top:80px}
+a{color:var(--bleu2)}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem;display:block;overflow-x:auto}
+th{background:var(--bleu);color:#fff;text-align:left}
+th,td{border:1px solid var(--bord);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#f8f9fc}
+code{background:#eef1f8;padding:2px 6px;border-radius:4px;font-size:.9em;font-family:Consolas,"Courier New",monospace}
+pre{background:#0f1730;color:#e8ecff;padding:14px 18px;border-radius:8px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;color:inherit;font-size:.92em}
+.copier{position:absolute;top:8px;right:8px;background:var(--or);color:var(--bleu);border:0;border-radius:5px;padding:4px 10px;font-size:.8rem;cursor:pointer;font-weight:600}
+blockquote{margin:1em 0;padding:10px 18px;background:#fff8e1;border-left:5px solid var(--or);border-radius:4px}
+blockquote p{margin:.3em 0}
+hr{border:0;border-top:1px solid var(--bord);margin:2em 0}
+footer{text-align:center;color:var(--gris);font-size:.9rem;padding:24px 20px 40px}
+@media (max-width:700px){article{padding:20px 18px}h1{font-size:1.5rem}nav{margin-left:0}}
+</style></head>
+<body>
+<header><div class="barre"><a class="marque" href="index.html">Eglise<span>App</span> · Installation</a><nav><a href="index.html" class="actif">Accueil</a><a href="guide-1.html" class="">Guide 1 — PC + Tailscale</a><a href="guide-2.html" class="">Guide 2 — Serveur loué</a><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest" class="">Téléchargements</a></nav></div></header>
+<main><article>
+<h1>EgliseApp — Installation</h1>
+<p><strong>EgliseApp</strong> est une application web de gestion d'église : membres, ouvriers, nouveaux venus,
+discipolat, trésorerie, comptabilité, mariages, agenda, secrétariat…</p>
+<p>Ce dépôt contient <strong>le programme d'installation</strong> et <strong>les guides</strong> pour qu'une église installe
+EgliseApp elle-même, sans déplacement de l'éditeur.</p>
+<blockquote>
+<p>Site de présentation : <a href="https://benitossavi.github.io/egliseapp/">https://benitossavi.github.io/egliseapp/</a></p>
+<p>Contact de l'éditeur : <strong>benitossavi@ymail.com</strong></p>
+</blockquote>
+<hr />
+<h2 id="quel-mode-dinstallation-choisir-">Quel mode d'installation choisir ?</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Mode 1 — PC de l'église + Tailscale Funnel</strong></th>
+<th><strong>Mode 2 — Serveur loué chez un hébergeur</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Où tourne l'application</td>
+<td>Sur un PC Windows de l'église</td>
+<td>Sur un serveur (VPS Linux) loué</td>
+</tr>
+<tr>
+<td>Adresse Internet</td>
+<td><code>https://&lt;nom&gt;.&lt;réseau&gt;.ts.net</code> (gratuite)</td>
+<td>Votre propre nom de domaine, ex. <code>https://egliseapp.moneglise.org</code></td>
+</tr>
+<tr>
+<td>Coût</td>
+<td>Gratuit (hors électricité et Internet)</td>
+<td>Location du serveur + nom de domaine (par an)</td>
+</tr>
+<tr>
+<td>Disponibilité</td>
+<td>Seulement quand le PC est allumé et connecté</td>
+<td>24 h/24</td>
+</tr>
+<tr>
+<td>Compétences</td>
+<td>Savoir lancer un programme d'installation</td>
+<td>Savoir copier-coller des commandes (guidé pas à pas)</td>
+</tr>
+<tr>
+<td>Durée</td>
+<td>30 à 45 minutes</td>
+<td>45 à 60 minutes, + délai du nom de domaine</td>
+</tr>
+<tr>
+<td>Guide</td>
+<td><strong><a href="guide-1.html">Guide 1</a></strong></td>
+<td><strong><a href="guide-2.html">Guide 2</a></strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>En résumé :</strong> pour commencer simplement, choisissez le <strong>mode 1</strong>. Si l'application doit être
+accessible à tout moment, ou si plusieurs églises l'utilisent, choisissez le <strong>mode 2</strong>.</p>
+<hr />
+<h2 id="téléchargements">Téléchargements</h2>
+<p>Les fichiers à télécharger sont dans la page
+<strong><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest">Téléchargements (dernière version)</a></strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Pour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Setup_EgliseApp_&lt;version&gt;.exe</code></td>
+<td>Mode 1 — PC Windows de l'église</td>
+</tr>
+<tr>
+<td><code>egliseapp-linux-x64.tar.gz</code></td>
+<td>Mode 2 — serveur Linux</td>
+</tr>
+<tr>
+<td><code>installer-egliseapp.sh</code></td>
+<td>Mode 2 — script d'installation du serveur (aussi dans ce dépôt, dossier <a href="https://github.com/benitossavi/egliseapp-installation/blob/main/linux/installer-egliseapp.sh"><code>linux/</code></a>)</td>
+</tr>
+</tbody>
+</table>
+<p>L'installation est <strong>neuve et vide</strong> : elle ne contient que les réglages de base (rôles, menus,
+pays…). Aucune donnée d'une autre église n'est fournie.</p>
+<hr />
+<h2 id="après-linstallation">Après l'installation</h2>
+<ol>
+<li><strong>Envoyez l'adresse de votre application</strong> à l'éditeur (benitossavi@ymail.com).
+Il crée à distance votre église et le compte de votre administrateur.</li>
+<li><strong>Période d'essai</strong> : l'application est utilisable gratuitement pendant la période d'essai.
+L'abonnement se paie ensuite en ligne, depuis le menu <strong>Paramètres &gt; Abonnement</strong>.
+Sans abonnement, l'application reste consultable mais plus aucune saisie n'est possible.</li>
+<li><strong>Mises à jour</strong> : elles sont proposées automatiquement dans l'application ; un administrateur
+les valide.</li>
+</ol>
+<hr />
+<h2 id="besoin-daide-">Besoin d'aide ?</h2>
+<p>Écrivez à <strong>benitossavi@ymail.com</strong> en indiquant :</p>
+<ul>
+<li>le mode d'installation (1 ou 2) ;</li>
+<li>l'étape où vous êtes bloqué ;</li>
+<li>une <strong>photo ou capture</strong> du message d'erreur.</li>
+</ul>
+<p>Ne communiquez jamais vos mots de passe (PostgreSQL, Tailscale, comptes de l'application) par
+e-mail ou par WhatsApp.</p>
+
+</article></main>
+<footer>EgliseApp — Benoît TOSSAVI · <a href="mailto:benitossavi@ymail.com">benitossavi@ymail.com</a> · <a href="https://benitossavi.github.io/egliseapp/">Site d'EgliseApp</a></footer>
+<script>
+document.querySelectorAll('pre').forEach(function(p){
+  var b=document.createElement('button');b.className='copier';b.textContent='Copier';
+  b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/Copier$/,'').trim()).then(function(){b.textContent='Copié !';setTimeout(function(){b.textContent='Copier'},1500)})};
+  p.appendChild(b);
+});
+</script>
+</body></html>

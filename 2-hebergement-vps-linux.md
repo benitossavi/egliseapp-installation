@@ -10,7 +10,7 @@ https://egliseapp.moneglise.org
 Aucun PC de l'église ne doit rester allumé. Un **script d'installation** fait tout le travail :
 il suffit de copier-coller quelques commandes, en suivant ce guide.
 
-[← Retour à l'accueil](https://benitossavi.github.io/egliseapp-installation/)
+[← Retour à l'accueil](../README.md)
 
 ---
 
@@ -118,8 +118,8 @@ S'il le demande, redémarrez (`reboot`), patientez une minute, puis reconnectez-
 
 ```bash
 cd /root
-curl -fLO https://raw.githubusercontent.com/benitossavi/egliseapp-installation/main/linux/installer-egliseapp.sh
-curl -fL -o egliseapp-linux-x64.tar.gz "https://drive.usercontent.google.com/download?id=ID_ARCHIVE_LINUX&export=download&confirm=t"
+curl -fLO https://github.com/benitossavi/egliseapp-installation/releases/latest/download/installer-egliseapp.sh
+curl -fLO https://github.com/benitossavi/egliseapp-installation/releases/latest/download/egliseapp-linux-x64.tar.gz
 ```
 
 ### 6.3 Lancer l'installation
@@ -201,8 +201,8 @@ Quand l'éditeur annonce une nouvelle version, connectez-vous au serveur (étape
 ```bash
 cd /root
 rm -f installer-egliseapp.sh egliseapp-linux-x64.tar.gz
-curl -fLO https://raw.githubusercontent.com/benitossavi/egliseapp-installation/main/linux/installer-egliseapp.sh
-curl -fL -o egliseapp-linux-x64.tar.gz "https://drive.usercontent.google.com/download?id=ID_ARCHIVE_LINUX&export=download&confirm=t"
+curl -fLO https://github.com/benitossavi/egliseapp-installation/releases/latest/download/installer-egliseapp.sh
+curl -fLO https://github.com/benitossavi/egliseapp-installation/releases/latest/download/egliseapp-linux-x64.tar.gz
 sudo bash installer-egliseapp.sh --mise-a-jour
 ```
 
@@ -239,4 +239,4 @@ sudo journalctl -u egliseapp-api -n 50 --no-pager
 Écrivez à **benitossavi@ymail.com** en précisant l'**étape** concernée. Ne transmettez jamais vos
 mots de passe.
 
-[← Retour à l'accueil](https://benitossavi.github.io/egliseapp-installation/)
+[← Retour à l'accueil](../README.md)

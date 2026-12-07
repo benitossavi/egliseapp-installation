@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgliseApp — Guide 1 — PC de l&#x27;église + Tailscale Funnel</title>
+<meta name="description" content="Installer EgliseApp, application de gestion d'église : guides et téléchargements.">
+<style>
+:root{--bleu:#13235b;--bleu2:#1f3a93;--or:#c9a227;--fond:#f5f6fa;--texte:#1d2233;--gris:#5b6275;--bord:#dde1ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6}
+header{background:var(--bleu);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.barre{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap}
+.marque{font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:.3px}
+.marque span{color:var(--or)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#dfe5ff;text-decoration:none;padding:7px 14px;border-radius:6px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a.actif{background:var(--or);color:var(--bleu);font-weight:600}
+main{max-width:1100px;margin:28px auto;padding:0 20px}
+article{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:32px 40px;box-shadow:0 2px 10px rgba(19,35,91,.06)}
+h1{color:var(--bleu);font-size:2rem;margin-top:0;border-bottom:3px solid var(--or);padding-bottom:10px}
+h2{color:var(--bleu2);margin-top:2.2em;padding-bottom:6px;border-bottom:1px solid var(--bord);scroll-margin-top:80px}
+h3{color:var(--bleu);scroll-margin-top:80px}
+a{color:var(--bleu2)}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem;display:block;overflow-x:auto}
+th{background:var(--bleu);color:#fff;text-align:left}
+th,td{border:1px solid var(--bord);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#f8f9fc}
+code{background:#eef1f8;padding:2px 6px;border-radius:4px;font-size:.9em;font-family:Consolas,"Courier New",monospace}
+pre{background:#0f1730;color:#e8ecff;padding:14px 18px;border-radius:8px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;color:inherit;font-size:.92em}
+.copier{position:absolute;top:8px;right:8px;background:var(--or);color:var(--bleu);border:0;border-radius:5px;padding:4px 10px;font-size:.8rem;cursor:pointer;font-weight:600}
+blockquote{margin:1em 0;padding:10px 18px;background:#fff8e1;border-left:5px solid var(--or);border-radius:4px}
+blockquote p{margin:.3em 0}
+hr{border:0;border-top:1px solid var(--bord);margin:2em 0}
+footer{text-align:center;color:var(--gris);font-size:.9rem;padding:24px 20px 40px}
+@media (max-width:700px){article{padding:20px 18px}h1{font-size:1.5rem}nav{margin-left:0}}
+</style></head>
+<body>
+<header><div class="barre"><a class="marque" href="index.html">Eglise<span>App</span> · Installation</a><nav><a href="index.html" class="">Accueil</a><a href="guide-1.html" class="actif">Guide 1 — PC + Tailscale</a><a href="guide-2.html" class="">Guide 2 — Serveur loué</a><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest" class="">Téléchargements</a></nav></div></header>
+<main><article>
+<h1>Guide 1 — Installer EgliseApp sur un PC de l'église (Tailscale Funnel)</h1>
+<p>Dans ce mode, <strong>un PC Windows de l'église sert de serveur</strong>. L'application y est installée avec
+sa base de données. Grâce à <strong>Tailscale Funnel</strong> (gratuit), elle devient accessible depuis
+Internet, en HTTPS, à une adresse du type :</p>
+<pre><code>https://egliseapp-secretariat.tail1234.ts.net
+</code></pre>
+<p>Tous les autres appareils (téléphones, tablettes, autres PC) l'ouvrent avec un simple navigateur.</p>
+<p><a href="index.html">← Retour à l'accueil</a></p>
+<hr />
+<h2 id="sommaire">Sommaire</h2>
+<ol>
+<li><a href="#1-ce-quil-vous-faut">Ce qu'il vous faut</a></li>
+<li><a href="#2-pr%C3%A9parer-le-pc">Préparer le PC</a></li>
+<li><a href="#3-t%C3%A9l%C3%A9charger-le-setup">Télécharger le setup</a></li>
+<li><a href="#4-lancer-linstallation">Lancer l'installation</a></li>
+<li><a href="#5-connecter-lacc%C3%A8s-internet-tailscale">Connecter l'accès Internet (Tailscale)</a></li>
+<li><a href="#6-fin-de-linstallation">Fin de l'installation</a></li>
+<li><a href="#7-premier-acc%C3%A8s">Premier accès</a></li>
+<li><a href="#8-au-quotidien">Au quotidien</a></li>
+<li><a href="#9-en-cas-de-probl%C3%A8me">En cas de problème</a></li>
+</ol>
+<hr />
+<h2 id="1-ce-quil-vous-faut">1. Ce qu'il vous faut</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Détail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Un PC Windows</strong></td>
+<td>Windows 10 ou 11, <strong>64 bits</strong>. 8 Go de mémoire conseillés (4 Go minimum), 10 Go d'espace libre.</td>
+</tr>
+<tr>
+<td><strong>Un compte administrateur Windows</strong></td>
+<td>Le setup doit être lancé « en tant qu'administrateur ».</td>
+</tr>
+<tr>
+<td><strong>Une connexion Internet</strong></td>
+<td>Stable pendant l'installation (le setup télécharge environ <strong>450 Mo</strong> : PostgreSQL, .NET, Tailscale) et pendant l'utilisation.</td>
+</tr>
+<tr>
+<td><strong>L'adresse e-mail de l'église</strong></td>
+<td>Gmail, Outlook… <strong>et son mot de passe</strong> : le compte Tailscale de l'église est créé avec elle.</td>
+</tr>
+<tr>
+<td><strong>Du temps</strong></td>
+<td>30 à 45 minutes, sans éteindre le PC.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Important :</strong> ce PC est le <strong>serveur</strong> de l'église. L'application n'est accessible que
+lorsqu'il est <strong>allumé</strong> et <strong>connecté à Internet</strong>. Choisissez un PC qui reste allumé pendant
+les heures d'utilisation (secrétariat, bureau du pasteur…).</p>
+</blockquote>
+<hr />
+<h2 id="2-préparer-le-pc">2. Préparer le PC</h2>
+<ol>
+<li>
+<p><strong>Empêchez la mise en veille</strong> :
+<em>Paramètres &gt; Système &gt; Alimentation et batterie &gt; Écran et veille</em> → réglez
+« Mettre l'appareil en veille » sur <strong>Jamais</strong> (sur secteur).</p>
+</li>
+<li>
+<p><strong>Installez les mises à jour Windows</strong> en attente, puis redémarrez.</p>
+</li>
+<li>
+<p><strong>Ayez sous la main</strong> l'adresse e-mail de l'église et son mot de passe.</p>
+</li>
+<li>
+<p><strong>Préparez un mot de passe pour la base de données</strong> (PostgreSQL) :</p>
+<ul>
+<li>8 caractères au moins ;</li>
+<li>sans espace, guillemet <code>&quot;</code>, apostrophe <code>'</code>, ni les caractères <code>; % ^ &amp; | &lt; &gt;</code>.</li>
+</ul>
+<p><strong>Écrivez-le sur papier et rangez-le en lieu sûr</strong> : il sera demandé pour toute intervention
+sur la base (sauvegarde, restauration, assistance).</p>
+</li>
+</ol>
+<hr />
+<h2 id="3-télécharger-le-setup">3. Télécharger le setup</h2>
+<ol>
+<li>Ouvrez la page
+<strong><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest">Téléchargements (dernière version)</a></strong>.</li>
+<li>Dans <strong>Assets</strong>, cliquez sur <strong><code>Setup_EgliseApp_&lt;version&gt;.exe</code></strong>.</li>
+<li>Enregistrez le fichier (dans <em>Téléchargements</em>, par exemple).</li>
+</ol>
+<hr />
+<h2 id="4-lancer-linstallation">4. Lancer l'installation</h2>
+<ol>
+<li>Faites un <strong>clic droit</strong> sur <code>Setup_EgliseApp_&lt;version&gt;.exe</code> → <strong>Exécuter en tant
+qu'administrateur</strong>.</li>
+<li>Si Windows affiche <strong>« Windows a protégé votre ordinateur »</strong> : cliquez sur
+<strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>.</li>
+<li><strong>Tâches supplémentaires</strong> : laissez cochée la case
+<strong>« Rendre l'application accessible depuis Internet en HTTPS (Tailscale Funnel) »</strong>.
+<em>(Décochée, l'application ne sera accessible que sur le réseau local de l'église.)</em></li>
+<li><strong>Accès depuis Internet</strong> :
+<ul>
+<li><strong>E-mail de l'église (compte Tailscale)</strong> : saisissez l'adresse e-mail de l'église ;</li>
+<li><strong>Nom du serveur</strong> : le nom proposé convient, cliquez sur <strong>Suivant</strong>.
+Il apparaîtra au début de l'adresse Internet.</li>
+</ul>
+</li>
+<li><strong>Base de données</strong> :
+<ul>
+<li>si PostgreSQL n'est pas encore installé : <strong>choisissez</strong> le mot de passe préparé à l'étape 2,
+et saisissez-le deux fois ;</li>
+<li>si PostgreSQL est déjà installé sur ce PC : saisissez <strong>son mot de passe actuel</strong>
+(utilisateur <code>postgres</code>). Le setup le vérifie tout de suite.</li>
+</ul>
+</li>
+<li>Cliquez sur <strong>Installer</strong>.</li>
+</ol>
+<p>Le setup <strong>télécharge</strong> d'abord les logiciels nécessaires, avec une barre de progression
+(plusieurs minutes selon la connexion). Il les installe ensuite, tout seul :</p>
+<ul>
+<li><strong>PostgreSQL</strong> (la base de données), s'il est absent ;</li>
+<li>le <strong>moteur .NET</strong> nécessaire à l'application ;</li>
+<li><strong>Tailscale</strong> (l'accès Internet) ;</li>
+<li><strong>EgliseApp</strong> dans <code>C:\EgliseApp</code>, puis il <strong>crée la base de données</strong>.</li>
+</ul>
+<p>Cette étape peut durer <strong>10 à 20 minutes</strong>. Ne fermez pas la fenêtre. Si Windows demande de
+redémarrer, acceptez : l'installation reprend ensuite d'elle-même.</p>
+<hr />
+<h2 id="5-connecter-laccès-internet-tailscale">5. Connecter l'accès Internet (Tailscale)</h2>
+<p>Vers la fin de l'installation, un message annonce l'ouverture du navigateur.</p>
+<ol>
+<li>Le navigateur s'ouvre sur <strong>Tailscale</strong>.</li>
+<li><strong>Connectez-vous avec l'e-mail de l'église</strong> (bouton Google, Microsoft…), ou créez le compte
+avec cette adresse.
+<blockquote>
+<p>Si le navigateur est déjà connecté à un <strong>autre</strong> compte (le vôtre, par exemple),
+déconnectez-vous d'abord. Le setup vérifie le compte utilisé : s'il ne correspond pas à
+l'e-mail saisi, il le signale et propose de recommencer.</p>
+</blockquote>
+</li>
+<li>Cliquez sur <strong>Connect</strong>.</li>
+<li>D'autres pages Tailscale s'ouvrent ensuite pour <strong>activer HTTPS</strong> puis <strong>Funnel</strong> sur le
+compte de l'église : acceptez-les (<strong>Enable</strong>, <strong>Approve</strong>…).</li>
+<li>Revenez à la fenêtre du setup : elle continue toute seule.</li>
+</ol>
+<p>Vous avez <strong>15 minutes</strong> pour terminer la connexion dans le navigateur.</p>
+<hr />
+<h2 id="6-fin-de-linstallation">6. Fin de l'installation</h2>
+<p>La dernière page du setup affiche :</p>
+<ul>
+<li>l'<strong>adresse Internet</strong> de votre application (<code>https://….ts.net</code>) ;</li>
+<li>le <strong>compte Tailscale</strong> de l'église.</li>
+</ul>
+<p>Ces informations, ainsi que le mot de passe PostgreSQL, sont aussi enregistrées dans le fichier :</p>
+<pre><code>C:\EgliseApp\Acces-Installation.txt
+</code></pre>
+<p>Ce fichier n'est lisible que par les administrateurs du PC. <strong>Recopiez l'adresse Internet</strong>,
+vous en aurez besoin à l'étape suivante.</p>
+<blockquote>
+<p>L'adresse HTTPS peut mettre <strong>quelques minutes</strong> à répondre la toute première fois, le temps
+que le certificat de sécurité soit créé.</p>
+</blockquote>
+<hr />
+<h2 id="7-premier-accès">7. Premier accès</h2>
+<ol>
+<li><strong>Envoyez l'adresse Internet</strong> de votre application à l'éditeur : <strong>benitossavi@ymail.com</strong>.</li>
+<li>L'éditeur s'y connecte à distance et crée :
+<ul>
+<li>votre <strong>église</strong> ;</li>
+<li>le <strong>compte de votre administrateur</strong>, qui doit être un <strong>membre</strong> de l'église.</li>
+</ul>
+</li>
+<li>Vous recevez l'identifiant et le mot de passe provisoire de l'administrateur.
+<strong>Changez ce mot de passe</strong> dès la première connexion (menu <strong>Mon profil</strong>).</li>
+<li>L'administrateur enregistre ensuite les membres, puis crée les comptes des autres
+utilisateurs : chaque compte est lié à un membre de l'église.</li>
+</ol>
+<p><strong>Période d'essai et abonnement</strong> : l'application est utilisable gratuitement pendant la période
+d'essai. L'abonnement se paie ensuite en ligne depuis <strong>Paramètres &gt; Abonnement</strong>.</p>
+<hr />
+<h2 id="8-au-quotidien">8. Au quotidien</h2>
+<h3 id="ouvrir-lapplication">Ouvrir l'application</h3>
+<ul>
+<li>Sur <strong>n'importe quel appareil</strong> : ouvrez l'adresse <code>https://….ts.net</code> dans le navigateur.</li>
+<li>Sur téléphone, vous pouvez l'<strong>installer comme une application</strong> : bouton <strong>Installer</strong> dans
+l'en-tête, ou menu du navigateur &gt; <em>Ajouter à l'écran d'accueil</em>.</li>
+<li>Le PC serveur doit être <strong>allumé et connecté</strong>.</li>
+</ul>
+<h3 id="désactiver-la-traduction-automatique">Désactiver la traduction automatique</h3>
+<p>Si le navigateur propose de <strong>traduire la page</strong>, refusez (<strong>Ne jamais traduire ce site</strong>) :
+la traduction automatique empêche l'application de réagir aux clics.</p>
+<h3 id="sauvegardes">Sauvegardes</h3>
+<ul>
+<li>Une <strong>sauvegarde automatique</strong> de la base est faite <strong>chaque soir à 19 h 30</strong> si le PC est
+allumé, dans <code>C:\EgliseApp\Deploiement\Sauvegardes</code>.</li>
+<li>Copiez régulièrement ce dossier sur une <strong>clé USB</strong> ou un <strong>disque externe</strong>, ou activez la
+<strong>sauvegarde en ligne (Google Drive)</strong> proposée dans l'application.</li>
+</ul>
+<h3 id="mises-à-jour">Mises à jour</h3>
+<p>Les nouvelles versions sont <strong>proposées dans l'application</strong>. Un administrateur les valide ;
+elles s'installent ensuite toutes seules, avec une sauvegarde préalable de la base.</p>
+<hr />
+<h2 id="9-en-cas-de-problème">9. En cas de problème</h2>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« Windows a protégé votre ordinateur »</td>
+<td><em>Informations complémentaires</em> &gt; <em>Exécuter quand même</em>.</td>
+</tr>
+<tr>
+<td>« Le téléchargement des logiciels nécessaires a échoué »</td>
+<td>Vérifiez la connexion, puis cliquez à nouveau sur <strong>Installer</strong>. Connexion trop faible : demandez à l'éditeur les fichiers à placer dans un dossier <code>Prerequis</code>, à côté du setup ; ils sont alors utilisés sans téléchargement.</td>
+</tr>
+<tr>
+<td>« La préparation de la base de données a échoué »</td>
+<td>Prenez une <strong>photo du message complet</strong> (il contient la fin du journal) et envoyez-la à l'éditeur.</td>
+</tr>
+<tr>
+<td>Mot de passe PostgreSQL refusé</td>
+<td>Si PostgreSQL était déjà installé, il faut <strong>son</strong> mot de passe actuel. Sinon, relancez le setup.</td>
+</tr>
+<tr>
+<td>Le setup dit que Tailscale est connecté au <strong>mauvais compte</strong></td>
+<td>Acceptez de recommencer, déconnectez l'autre compte dans le navigateur, puis connectez-vous avec l'e-mail de l'église.</td>
+</tr>
+<tr>
+<td>L'adresse <code>https://….ts.net</code> ne s'ouvre pas</td>
+<td>Vérifiez que le <strong>PC serveur est allumé et connecté</strong>, et que l'icône <strong>Tailscale</strong> (près de l'horloge) indique <em>Connected</em>. Patientez quelques minutes après un redémarrage.</td>
+</tr>
+<tr>
+<td>L'application fonctionne au bureau mais pas sur les téléphones</td>
+<td>Même vérification : PC allumé, Tailscale connecté. Essayez aussi en données mobiles.</td>
+</tr>
+<tr>
+<td>Les boutons ne réagissent plus</td>
+<td>Désactivez la <strong>traduction automatique</strong> du navigateur, puis rechargez la page (F5).</td>
+</tr>
+<tr>
+<td>Mot de passe d'un utilisateur oublié</td>
+<td>Bouton <strong>Mot de passe oublié</strong> sur la page de connexion (questions de sécurité), ou demandez à l'administrateur.</td>
+</tr>
+</tbody>
+</table>
+<p>Pour toute autre difficulté, écrivez à <strong>benitossavi@ymail.com</strong> avec une <strong>capture du message</strong>
+et l'<strong>étape</strong> concernée. Ne transmettez jamais vos mots de passe.</p>
+<p><a href="index.html">← Retour à l'accueil</a></p>
+
+</article></main>
+<footer>EgliseApp — Benoît TOSSAVI · <a href="mailto:benitossavi@ymail.com">benitossavi@ymail.com</a> · <a href="https://benitossavi.github.io/egliseapp/">Site d'EgliseApp</a></footer>
+<script>
+document.querySelectorAll('pre').forEach(function(p){
+  var b=document.createElement('button');b.className='copier';b.textContent='Copier';
+  b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/Copier$/,'').trim()).then(function(){b.textContent='Copié !';setTimeout(function(){b.textContent='Copier'},1500)})};
+  p.appendChild(b);
+});
+</script>
+</body></html>

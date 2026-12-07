@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgliseApp — Guide 2 — Serveur loué (VPS Linux)</title>
+<meta name="description" content="Installer EgliseApp, application de gestion d'église : guides et téléchargements.">
+<style>
+:root{--bleu:#13235b;--bleu2:#1f3a93;--or:#c9a227;--fond:#f5f6fa;--texte:#1d2233;--gris:#5b6275;--bord:#dde1ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6}
+header{background:var(--bleu);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.barre{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap}
+.marque{font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:.3px}
+.marque span{color:var(--or)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#dfe5ff;text-decoration:none;padding:7px 14px;border-radius:6px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a.actif{background:var(--or);color:var(--bleu);font-weight:600}
+main{max-width:1100px;margin:28px auto;padding:0 20px}
+article{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:32px 40px;box-shadow:0 2px 10px rgba(19,35,91,.06)}
+h1{color:var(--bleu);font-size:2rem;margin-top:0;border-bottom:3px solid var(--or);padding-bottom:10px}
+h2{color:var(--bleu2);margin-top:2.2em;padding-bottom:6px;border-bottom:1px solid var(--bord);scroll-margin-top:80px}
+h3{color:var(--bleu);scroll-margin-top:80px}
+a{color:var(--bleu2)}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem;display:block;overflow-x:auto}
+th{background:var(--bleu);color:#fff;text-align:left}
+th,td{border:1px solid var(--bord);padding:9px 12px;vertical-align:top}
+tr:nth-child(even) td{background:#f8f9fc}
+code{background:#eef1f8;padding:2px 6px;border-radius:4px;font-size:.9em;font-family:Consolas,"Courier New",monospace}
+pre{background:#0f1730;color:#e8ecff;padding:14px 18px;border-radius:8px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;color:inherit;font-size:.92em}
+.copier{position:absolute;top:8px;right:8px;background:var(--or);color:var(--bleu);border:0;border-radius:5px;padding:4px 10px;font-size:.8rem;cursor:pointer;font-weight:600}
+blockquote{margin:1em 0;padding:10px 18px;background:#fff8e1;border-left:5px solid var(--or);border-radius:4px}
+blockquote p{margin:.3em 0}
+hr{border:0;border-top:1px solid var(--bord);margin:2em 0}
+footer{text-align:center;color:var(--gris);font-size:.9rem;padding:24px 20px 40px}
+@media (max-width:700px){article{padding:20px 18px}h1{font-size:1.5rem}nav{margin-left:0}}
+</style></head>
+<body>
+<header><div class="barre"><a class="marque" href="index.html">Eglise<span>App</span> · Installation</a><nav><a href="index.html" class="">Accueil</a><a href="guide-1.html" class="">Guide 1 — PC + Tailscale</a><a href="guide-2.html" class="actif">Guide 2 — Serveur loué</a><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest" class="">Téléchargements</a></nav></div></header>
+<main><article>
+<h1>Guide 2 — Héberger EgliseApp sur un serveur loué (VPS Linux + nom de domaine)</h1>
+<p>Dans ce mode, EgliseApp tourne sur un <strong>serveur loué chez un hébergeur</strong>, allumé 24 h/24.
+Elle est accessible à <strong>votre propre adresse</strong>, en HTTPS, par exemple :</p>
+<pre><code>https://egliseapp.moneglise.org
+</code></pre>
+<p>Aucun PC de l'église ne doit rester allumé. Un <strong>script d'installation</strong> fait tout le travail :
+il suffit de copier-coller quelques commandes, en suivant ce guide.</p>
+<p><a href="index.html">← Retour à l'accueil</a></p>
+<hr />
+<h2 id="sommaire">Sommaire</h2>
+<ol>
+<li><a href="#1-ce-quil-vous-faut">Ce qu'il vous faut</a></li>
+<li><a href="#2-louer-le-serveur-vps">Louer le serveur (VPS)</a></li>
+<li><a href="#3-acheter-le-nom-de-domaine">Acheter le nom de domaine</a></li>
+<li><a href="#4-faire-pointer-le-domaine-vers-le-serveur">Faire pointer le domaine vers le serveur</a></li>
+<li><a href="#5-se-connecter-au-serveur">Se connecter au serveur</a></li>
+<li><a href="#6-installer-egliseapp">Installer EgliseApp</a></li>
+<li><a href="#7-premier-acc%C3%A8s">Premier accès</a></li>
+<li><a href="#8-au-quotidien--sauvegardes-et-mises-%C3%A0-jour">Au quotidien : sauvegardes et mises à jour</a></li>
+<li><a href="#9-en-cas-de-probl%C3%A8me">En cas de problème</a></li>
+</ol>
+<hr />
+<h2 id="1-ce-quil-vous-faut">1. Ce qu'il vous faut</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Détail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Un VPS Linux</strong></td>
+<td><strong>Ubuntu 24.04 LTS</strong> (ou 22.04, ou Debian 12), processeur x86_64. <strong>2 vCPU, 4 Go de mémoire, 40 Go de disque</strong> au minimum.</td>
+</tr>
+<tr>
+<td><strong>Un nom de domaine</strong></td>
+<td>Ex. <code>moneglise.org</code>. EgliseApp utilisera un sous-domaine, ex. <code>egliseapp.moneglise.org</code>.</td>
+</tr>
+<tr>
+<td><strong>L'adresse e-mail de l'église</strong></td>
+<td>Pour les comptes chez l'hébergeur et le registraire, et les avis du certificat HTTPS.</td>
+</tr>
+<tr>
+<td><strong>Un PC Windows</strong></td>
+<td>Pour se connecter au serveur (PowerShell, déjà présent dans Windows).</td>
+</tr>
+<tr>
+<td><strong>Du temps</strong></td>
+<td>45 à 60 minutes, plus le délai d'activation du nom de domaine (de quelques minutes à quelques heures).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Assistant IA (Benito IA)</strong> : si vous comptez l'utiliser, prévoyez <strong>8 Go de mémoire</strong>.</p>
+</blockquote>
+<hr />
+<h2 id="2-louer-le-serveur-vps">2. Louer le serveur (VPS)</h2>
+<ol>
+<li>Choisissez un hébergeur de <strong>VPS</strong> (serveur privé virtuel), par exemple Contabo, Hostinger,
+OVHcloud, Hetzner…</li>
+<li>Choisissez une offre avec au moins <strong>2 vCPU, 4 Go de RAM et 40 Go de disque</strong>.</li>
+<li>Système d'exploitation : <strong>Ubuntu 24.04 LTS</strong> (sans panneau de contrôle, sans application
+préinstallée).</li>
+<li>Choisissez un <strong>mot de passe root</strong> solide (ou une clé SSH) et <strong>notez-le</strong>.</li>
+<li>Une fois le serveur prêt, l'hébergeur vous envoie (souvent par e-mail) :
+<ul>
+<li>l'<strong>adresse IP</strong> du serveur, ex. <code>203.0.113.25</code> ;</li>
+<li>l'utilisateur <strong>root</strong> et son mot de passe.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Notez l'adresse IP</strong>, elle sert aux deux étapes suivantes.</p>
+<hr />
+<h2 id="3-acheter-le-nom-de-domaine">3. Acheter le nom de domaine</h2>
+<ol>
+<li>Chez un <strong>registraire</strong> (Namecheap, OVHcloud, Gandi…, ou l'hébergeur lui-même), achetez le
+nom de domaine de l'église, ex. <code>moneglise.org</code>.</li>
+<li>Choisissez le <strong>sous-domaine</strong> de l'application, ex. <code>egliseapp.moneglise.org</code>.</li>
+</ol>
+<hr />
+<h2 id="4-faire-pointer-le-domaine-vers-le-serveur">4. Faire pointer le domaine vers le serveur</h2>
+<p>Dans l'espace client du registraire, ouvrez la <strong>gestion DNS</strong> du domaine et ajoutez :</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Nom (hôte)</th>
+<th>Valeur</th>
+<th>TTL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><code>egliseapp</code></td>
+<td>l'adresse IP du serveur, ex. <code>203.0.113.25</code></td>
+<td>Automatique (ou 300)</td>
+</tr>
+</tbody>
+</table>
+<p>Le changement prend de <strong>quelques minutes à quelques heures</strong>. Pour vérifier, sur votre PC, dans
+PowerShell :</p>
+<pre><code class="language-powershell">nslookup egliseapp.moneglise.org
+</code></pre>
+<p>La réponse doit afficher l'<strong>adresse IP du serveur</strong>. Vous pouvez continuer avant : le script
+active alors le HTTPS plus tard (voir l'étape 6).</p>
+<hr />
+<h2 id="5-se-connecter-au-serveur">5. Se connecter au serveur</h2>
+<p>Sur votre PC Windows, ouvrez <strong>PowerShell</strong> (menu Démarrer &gt; tapez <em>PowerShell</em>), puis :</p>
+<pre><code class="language-powershell">ssh root@203.0.113.25
+</code></pre>
+<p><em>(Remplacez par l'adresse IP de votre serveur.)</em></p>
+<ul>
+<li>À la première connexion, tapez <strong>yes</strong> pour accepter le serveur.</li>
+<li>Saisissez le <strong>mot de passe root</strong> : rien ne s'affiche pendant la frappe, c'est normal.</li>
+<li>Vous êtes connecté quand l'invite ressemble à <code>root@nom-du-serveur:~#</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Coller une commande</strong> dans PowerShell : <strong>clic droit</strong> dans la fenêtre.</p>
+</blockquote>
+<hr />
+<h2 id="6-installer-egliseapp">6. Installer EgliseApp</h2>
+<h3 id="61-mettre-le-serveur-à-jour">6.1 Mettre le serveur à jour</h3>
+<pre><code class="language-bash">apt update &amp;&amp; apt -y upgrade
+</code></pre>
+<p>S'il le demande, redémarrez (<code>reboot</code>), patientez une minute, puis reconnectez-vous (étape 5).</p>
+<h3 id="62-télécharger-le-script-et-lapplication">6.2 Télécharger le script et l'application</h3>
+<pre><code class="language-bash">cd /root
+curl -fLO https://github.com/benitossavi/egliseapp-installation/releases/latest/download/installer-egliseapp.sh
+curl -fLO https://github.com/benitossavi/egliseapp-installation/releases/latest/download/egliseapp-linux-x64.tar.gz
+</code></pre>
+<h3 id="63-lancer-linstallation">6.3 Lancer l'installation</h3>
+<pre><code class="language-bash">sudo bash installer-egliseapp.sh
+</code></pre>
+<p>Le script vous demande :</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adresse du site</strong></td>
+<td>Le sous-domaine choisi, ex. <code>egliseapp.moneglise.org</code> (sans <code>https://</code>).</td>
+</tr>
+<tr>
+<td><strong>E-mail de l'église</strong></td>
+<td>Il reçoit les avis du certificat HTTPS.</td>
+</tr>
+<tr>
+<td><strong>Mot de passe de la base de données</strong></td>
+<td>À choisir : 8 caractères au moins, sans espace, guillemet, apostrophe, ni <code>; % ^ &amp; | &lt; &gt;</code>. Saisi deux fois, il ne s'affiche pas. <strong>Notez-le.</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Il fait ensuite tout seul, en 8 étapes (5 à 15 minutes) :</p>
+<ol>
+<li>installation de PostgreSQL (base de données), Nginx (serveur web) et Certbot (certificat HTTPS) ;</li>
+<li>vérification que le nom de domaine pointe vers le serveur ;</li>
+<li>installation d'EgliseApp dans <code>/opt/egliseapp</code> ;</li>
+<li>création de la base de données (réglages de base, aucune donnée d'église) ;</li>
+<li>démarrage de l'application, qui redémarre aussi toute seule avec le serveur ;</li>
+<li>publication du site sur votre adresse ;</li>
+<li>pare-feu (seuls SSH, HTTP et HTTPS sont ouverts) et <strong>certificat HTTPS</strong> gratuit (Let's Encrypt, renouvelé automatiquement) ;</li>
+<li>sauvegarde automatique chaque soir à 19 h 30.</li>
+</ol>
+<p>À la fin, il affiche <strong>l'adresse du site</strong>. Les informations d'installation, dont le mot de
+passe de la base, sont enregistrées dans <code>/root/egliseapp-acces.txt</code>, lisible par root seulement.</p>
+<h3 id="64-si-le-https-na-pas-pu-être-activé">6.4 Si le HTTPS n'a pas pu être activé</h3>
+<p>C'est le cas si le nom de domaine ne pointait pas encore vers le serveur. Le site fonctionne
+alors en <code>http://</code>. Quand <code>nslookup</code> affiche la bonne adresse IP (étape 4), lancez :</p>
+<pre><code class="language-bash">sudo certbot --nginx -d egliseapp.moneglise.org -m email@eglise.org --agree-tos --redirect
+</code></pre>
+<p><em>(Remplacez l'adresse du site et l'e-mail.)</em></p>
+<hr />
+<h2 id="7-premier-accès">7. Premier accès</h2>
+<ol>
+<li>Ouvrez <code>https://egliseapp.moneglise.org</code> dans un navigateur : la page de connexion s'affiche.</li>
+<li><strong>Envoyez cette adresse</strong> à l'éditeur : <strong>benitossavi@ymail.com</strong>.</li>
+<li>L'éditeur s'y connecte à distance et crée :
+<ul>
+<li>votre <strong>église</strong> ;</li>
+<li>le <strong>compte de votre administrateur</strong>, qui doit être un <strong>membre</strong> de l'église.</li>
+</ul>
+</li>
+<li>Vous recevez l'identifiant et le mot de passe provisoire : <strong>changez-le</strong> dès la première
+connexion (menu <strong>Mon profil</strong>).</li>
+</ol>
+<p><strong>Période d'essai et abonnement</strong> : l'application est utilisable gratuitement pendant la période
+d'essai. L'abonnement se paie ensuite en ligne depuis <strong>Paramètres &gt; Abonnement</strong>.</p>
+<p><strong>Traduction automatique</strong> : si le navigateur propose de traduire la page, refusez
+(<strong>Ne jamais traduire ce site</strong>) : elle empêche l'application de réagir aux clics.</p>
+<hr />
+<h2 id="8-au-quotidien--sauvegardes-et-mises-à-jour">8. Au quotidien : sauvegardes et mises à jour</h2>
+<h3 id="sauvegardes">Sauvegardes</h3>
+<ul>
+<li>Automatiques <strong>chaque soir à 19 h 30</strong>, dans <code>/var/backups/egliseapp</code> (30 jours conservés).</li>
+<li>Sauvegarde immédiate :<pre><code class="language-bash">sudo egliseapp-sauvegarde
+</code></pre>
+</li>
+<li><strong>Copiez régulièrement les sauvegardes hors du serveur</strong>. Depuis votre PC, dans PowerShell :<pre><code class="language-powershell">scp root@203.0.113.25:/var/backups/egliseapp/*.backup .
+</code></pre>
+</li>
+<li>Activez aussi, si possible, les <strong>sauvegardes (snapshots)</strong> proposées par l'hébergeur.</li>
+</ul>
+<h3 id="mises-à-jour">Mises à jour</h3>
+<p>Quand l'éditeur annonce une nouvelle version, connectez-vous au serveur (étape 5) puis :</p>
+<pre><code class="language-bash">cd /root
+rm -f installer-egliseapp.sh egliseapp-linux-x64.tar.gz
+curl -fLO https://github.com/benitossavi/egliseapp-installation/releases/latest/download/installer-egliseapp.sh
+curl -fLO https://github.com/benitossavi/egliseapp-installation/releases/latest/download/egliseapp-linux-x64.tar.gz
+sudo bash installer-egliseapp.sh --mise-a-jour
+</code></pre>
+<p>Le script <strong>sauvegarde la base</strong>, remplace l'application en <strong>gardant votre configuration</strong>, met
+la base à jour, puis redémarre. En cas d'échec, il <strong>revient automatiquement à la version
+précédente</strong>.</p>
+<h3 id="sécurité-du-serveur">Sécurité du serveur</h3>
+<ul>
+<li>Gardez le système à jour, une fois par mois : <code>apt update &amp;&amp; apt -y upgrade</code>.</li>
+<li>Ne communiquez jamais le mot de passe root ni celui de la base.</li>
+</ul>
+<hr />
+<h2 id="9-en-cas-de-problème">9. En cas de problème</h2>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssh</code> : <em>Connection timed out</em></td>
+<td>Vérifiez l'adresse IP et que le serveur est démarré (espace client de l'hébergeur).</td>
+</tr>
+<tr>
+<td><code>ssh</code> : <em>Permission denied</em></td>
+<td>Mot de passe root incorrect : réinitialisez-le depuis l'espace client de l'hébergeur.</td>
+</tr>
+<tr>
+<td>« … pointe vers rien au lieu de … »</td>
+<td>Le DNS n'est pas encore actif ou mal saisi (étape 4). L'installation continue ; activez le HTTPS plus tard (6.4).</td>
+</tr>
+<tr>
+<td>Le certificat HTTPS échoue</td>
+<td>Vérifiez avec <code>nslookup</code> que le domaine pointe vers le serveur, attendez, puis relancez la commande de l'étape 6.4.</td>
+</tr>
+<tr>
+<td>Le site affiche <em>502 Bad Gateway</em></td>
+<td>L'application est arrêtée ou en cours de démarrage. Patientez 30 secondes, puis : <code>sudo systemctl restart egliseapp-api egliseapp-site</code></td>
+</tr>
+<tr>
+<td>Les boutons ne réagissent plus</td>
+<td>Désactivez la <strong>traduction automatique</strong> du navigateur, puis rechargez la page (F5).</td>
+</tr>
+<tr>
+<td>« L'installation s'est arrêtée (ligne …) »</td>
+<td>Faites une <strong>capture de l'écran</strong> et envoyez-la à l'éditeur.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Commandes utiles pour l'assistance</strong> (à envoyer à l'éditeur avec une capture) :</p>
+<pre><code class="language-bash">sudo systemctl status egliseapp-api egliseapp-site --no-pager
+sudo journalctl -u egliseapp-site -n 50 --no-pager
+sudo journalctl -u egliseapp-api -n 50 --no-pager
+</code></pre>
+<p>Écrivez à <strong>benitossavi@ymail.com</strong> en précisant l'<strong>étape</strong> concernée. Ne transmettez jamais vos
+mots de passe.</p>
+<p><a href="index.html">← Retour à l'accueil</a></p>
+
+</article></main>
+<footer>EgliseApp — Benoît TOSSAVI · <a href="mailto:benitossavi@ymail.com">benitossavi@ymail.com</a> · <a href="https://benitossavi.github.io/egliseapp/">Site d'EgliseApp</a></footer>
+<script>
+document.querySelectorAll('pre').forEach(function(p){
+  var b=document.createElement('button');b.className='copier';b.textContent='Copier';
+  b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/Copier$/,'').trim()).then(function(){b.textContent='Copié !';setTimeout(function(){b.textContent='Copier'},1500)})};
+  p.appendChild(b);
+});
+</script>
+</body></html>

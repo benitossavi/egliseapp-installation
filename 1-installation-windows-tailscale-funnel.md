@@ -10,7 +10,7 @@ https://egliseapp-secretariat.tail1234.ts.net
 
 Tous les autres appareils (téléphones, tablettes, autres PC) l'ouvrent avec un simple navigateur.
 
-[← Retour à l'accueil](https://benitossavi.github.io/egliseapp-installation/)
+[← Retour à l'accueil](../README.md)
 
 ---
 
@@ -62,13 +62,10 @@ Tous les autres appareils (téléphones, tablettes, autres PC) l'ouvrent avec un
 
 ## 3. Télécharger le setup
 
-1. Ouvrez le
-   **[dossier de téléchargement EgliseApp (Google Drive)](https://drive.google.com/drive/folders/ID_DOSSIER_DRIVE)**.
-2. Faites un clic droit sur **`Setup_EgliseApp_<version>.exe`** (la version la plus récente),
-   puis **Télécharger**.
-3. Si Google indique qu'il ne peut pas analyser le fichier (antivirus), cliquez sur
-   **Télécharger quand même**.
-4. Enregistrez le fichier (dans *Téléchargements*, par exemple).
+1. Ouvrez la page
+   **[Téléchargements (dernière version)](https://github.com/benitossavi/egliseapp-installation/releases/latest)**.
+2. Dans **Assets**, cliquez sur **`Setup_EgliseApp_<version>.exe`**.
+3. Enregistrez le fichier (dans *Téléchargements*, par exemple).
 
 ---
 
@@ -200,4 +197,4 @@ elles s'installent ensuite toutes seules, avec une sauvegarde préalable de la b
 Pour toute autre difficulté, écrivez à **benitossavi@ymail.com** avec une **capture du message**
 et l'**étape** concernée. Ne transmettez jamais vos mots de passe.
 
-[← Retour à l'accueil](https://benitossavi.github.io/egliseapp-installation/)
+[← Retour à l'accueil](../README.md)
