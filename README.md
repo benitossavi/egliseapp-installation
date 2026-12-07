@@ -21,7 +21,7 @@ EgliseApp elle-même, sans déplacement de l'éditeur.
 | Disponibilité | Seulement quand le PC est allumé et connecté | 24 h/24 |
 | Compétences | Savoir lancer un programme d'installation | Savoir copier-coller des commandes (guidé pas à pas) |
 | Durée | 30 à 45 minutes | 45 à 60 minutes, + délai du nom de domaine |
-| Guide | **[Guide 1](guides/1-installation-windows-tailscale-funnel.md)** | **[Guide 2](guides/2-hebergement-vps-linux.md)** |
+| Guide | **[Guide 1](https://github.com/benitossavi/egliseapp-installation/blob/main/guides/1-installation-windows-tailscale-funnel.md)** | **[Guide 2](https://github.com/benitossavi/egliseapp-installation/blob/main/guides/2-hebergement-vps-linux.md)** |
 
 **En résumé :** pour commencer simplement, choisissez le **mode 1**. Si l'application doit être
 accessible à tout moment, ou si plusieurs églises l'utilisent, choisissez le **mode 2**.
@@ -30,14 +30,14 @@ accessible à tout moment, ou si plusieurs églises l'utilisent, choisissez le *
 
 ## Téléchargements
 
-Les fichiers à télécharger sont dans la page
-**[Releases (dernière version)](https://github.com/benitossavi/egliseapp-installation/releases/latest)** :
+Les fichiers à télécharger sont dans le
+**[dossier de téléchargement EgliseApp (Google Drive)](https://drive.google.com/drive/folders/ID_DOSSIER_DRIVE)** :
 
 | Fichier | Pour |
 |---|---|
 | `Setup_EgliseApp_<version>.exe` | Mode 1 — PC Windows de l'église |
 | `egliseapp-linux-x64.tar.gz` | Mode 2 — serveur Linux |
-| `installer-egliseapp.sh` | Mode 2 — script d'installation du serveur |
+| `installer-egliseapp.sh` | Mode 2 — script d'installation du serveur (aussi dans ce dépôt, dossier [`linux/`](https://github.com/benitossavi/egliseapp-installation/blob/main/linux/installer-egliseapp.sh)) |
 
 L'installation est **neuve et vide** : elle ne contient que les réglages de base (rôles, menus,
 pays…). Aucune donnée d'une autre église n'est fournie.
