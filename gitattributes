@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.md text eol=lf
+*.exe binary
+*.tar.gz binary
