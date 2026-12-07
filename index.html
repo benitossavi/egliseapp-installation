@@ -3,42 +3,45 @@
 <title>EgliseApp — Installation</title>
 <meta name="description" content="Installer EgliseApp, application de gestion d'église : guides et téléchargements.">
 <style>
-:root{--bleu:#13235b;--bleu2:#1f3a93;--or:#c9a227;--fond:#f5f6fa;--texte:#1d2233;--gris:#5b6275;--bord:#dde1ea}
+:root{--entete:#00008b;--bandeau:#8288f2;--fond:#111827;--carte:#1f2937;--bord:#374151;--accent:#8b8ff7;--texte:#e5e7eb;--doux:#9ca3af}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6}
-header{background:var(--bleu);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.barre{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap}
-.marque{font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:.3px}
-.marque span{color:var(--or)}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-nav a{color:#dfe5ff;text-decoration:none;padding:7px 14px;border-radius:6px;font-size:.95rem}
-nav a:hover{background:rgba(255,255,255,.1);color:#fff}
-nav a.actif{background:var(--or);color:var(--bleu);font-weight:600}
-main{max-width:1100px;margin:28px auto;padding:0 20px}
-article{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:32px 40px;box-shadow:0 2px 10px rgba(19,35,91,.06)}
-h1{color:var(--bleu);font-size:2rem;margin-top:0;border-bottom:3px solid var(--or);padding-bottom:10px}
-h2{color:var(--bleu2);margin-top:2.2em;padding-bottom:6px;border-bottom:1px solid var(--bord);scroll-margin-top:80px}
-h3{color:var(--bleu);scroll-margin-top:80px}
-a{color:var(--bleu2)}
-table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem;display:block;overflow-x:auto}
-th{background:var(--bleu);color:#fff;text-align:left}
-th,td{border:1px solid var(--bord);padding:9px 12px;vertical-align:top}
-tr:nth-child(even) td{background:#f8f9fc}
-code{background:#eef1f8;padding:2px 6px;border-radius:4px;font-size:.9em;font-family:Consolas,"Courier New",monospace}
-pre{background:#0f1730;color:#e8ecff;padding:14px 18px;border-radius:8px;overflow-x:auto;position:relative}
-pre code{background:none;padding:0;color:inherit;font-size:.92em}
-.copier{position:absolute;top:8px;right:8px;background:var(--or);color:var(--bleu);border:0;border-radius:5px;padding:4px 10px;font-size:.8rem;cursor:pointer;font-weight:600}
-blockquote{margin:1em 0;padding:10px 18px;background:#fff8e1;border-left:5px solid var(--or);border-radius:4px}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.65}
+header{background:var(--entete);position:sticky;top:0;z-index:10}
+.barre{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+.marque img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.actif{background:rgba(255,255,255,.18);font-weight:600}
+.bandeau{background:var(--bandeau);color:#fff;text-align:center;padding:42px 16px 40px}
+.bandeau h1{margin:0;font-size:2rem;font-weight:700}
+.bandeau p{margin:12px 0 0;opacity:.95}
+main{max-width:860px;margin:24px auto;padding:0 16px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:22px 24px;margin-bottom:18px}
+.carte h2{color:var(--accent);margin:0 0 14px;font-size:1.3rem;scroll-margin-top:80px}
+.carte h3{color:#c7c9fb;margin:1.4em 0 .5em;font-size:1.05rem;scroll-margin-top:80px}
+a{color:var(--accent)}
+strong{color:#fff}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.93rem;display:block;overflow-x:auto}
+th{background:#2b3548;color:#fff;text-align:left}
+th,td{border:1px solid var(--bord);padding:8px 11px;vertical-align:top}
+code{background:#111827;color:#c7c9fb;padding:2px 6px;border-radius:4px;font-size:.88em;font-family:Consolas,"Courier New",monospace}
+pre{background:#0b1220;border:1px solid var(--bord);padding:14px 16px;border-radius:8px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;color:#e5e7eb;font-size:.9em}
+.copier{position:absolute;top:8px;right:8px;background:var(--accent);color:#fff;border:0;border-radius:5px;padding:3px 10px;font-size:.8rem;cursor:pointer}
+blockquote{margin:1em 0;padding:8px 16px;background:#1a2233;border-left:4px solid var(--accent);border-radius:4px}
 blockquote p{margin:.3em 0}
-hr{border:0;border-top:1px solid var(--bord);margin:2em 0}
-footer{text-align:center;color:var(--gris);font-size:.9rem;padding:24px 20px 40px}
-@media (max-width:700px){article{padding:20px 18px}h1{font-size:1.5rem}nav{margin-left:0}}
+hr{display:none}
+li{margin:.2em 0}
+footer{text-align:center;color:var(--doux);font-size:.88rem;padding:10px 16px 36px}
+@media (max-width:640px){.bandeau h1{font-size:1.5rem}nav{margin-left:0}}
 </style></head>
 <body>
-<header><div class="barre"><a class="marque" href="index.html">Eglise<span>App</span> · Installation</a><nav><a href="index.html" class="actif">Accueil</a><a href="guide-1.html" class="">Guide 1 — PC + Tailscale</a><a href="guide-2.html" class="">Guide 2 — Serveur loué</a><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest" class="">Téléchargements</a></nav></div></header>
-<main><article>
-<h1>EgliseApp — Installation</h1>
-<p><strong>EgliseApp</strong> est une application web de gestion d'église : membres, ouvriers, nouveaux venus,
+<header><div class="barre"><a class="marque" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">EgliseApp</a><nav><a href="index.html" class="actif">Accueil</a><a href="guide-1.html" class="">Guide 1</a><a href="guide-2.html" class="">Guide 2</a><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest" class="">Téléchargements</a></nav></div></header>
+<div class="bandeau"><h1>EgliseApp — Installation</h1><p>Installer EgliseApp dans votre église, sans déplacement</p></div>
+<main>
+<section class="carte"><p><strong>EgliseApp</strong> est une application web de gestion d'église : membres, ouvriers, nouveaux venus,
 discipolat, trésorerie, comptabilité, mariages, agenda, secrétariat…</p>
 <p>Ce dépôt contient <strong>le programme d'installation</strong> et <strong>les guides</strong> pour qu'une église installe
 EgliseApp elle-même, sans déplacement de l'éditeur.</p>
@@ -46,8 +49,7 @@ EgliseApp elle-même, sans déplacement de l'éditeur.</p>
 <p>Site de présentation : <a href="https://benitossavi.github.io/egliseapp/">https://benitossavi.github.io/egliseapp/</a></p>
 <p>Contact de l'éditeur : <strong>benitossavi@ymail.com</strong></p>
 </blockquote>
-<hr />
-<h2 id="quel-mode-dinstallation-choisir-">Quel mode d'installation choisir ?</h2>
+<hr /></section><section class="carte"><h2 id="quel-mode-dinstallation-choisir-">Quel mode d'installation choisir ?</h2>
 <table>
 <thead>
 <tr>
@@ -96,8 +98,7 @@ EgliseApp elle-même, sans déplacement de l'éditeur.</p>
 </table>
 <p><strong>En résumé :</strong> pour commencer simplement, choisissez le <strong>mode 1</strong>. Si l'application doit être
 accessible à tout moment, ou si plusieurs églises l'utilisent, choisissez le <strong>mode 2</strong>.</p>
-<hr />
-<h2 id="téléchargements">Téléchargements</h2>
+<hr /></section><section class="carte"><h2 id="téléchargements">Téléchargements</h2>
 <p>Les fichiers à télécharger sont dans la page
 <strong><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest">Téléchargements (dernière version)</a></strong> :</p>
 <table>
@@ -124,8 +125,7 @@ accessible à tout moment, ou si plusieurs églises l'utilisent, choisissez le <
 </table>
 <p>L'installation est <strong>neuve et vide</strong> : elle ne contient que les réglages de base (rôles, menus,
 pays…). Aucune donnée d'une autre église n'est fournie.</p>
-<hr />
-<h2 id="après-linstallation">Après l'installation</h2>
+<hr /></section><section class="carte"><h2 id="après-linstallation">Après l'installation</h2>
 <ol>
 <li><strong>Envoyez l'adresse de votre application</strong> à l'éditeur (benitossavi@ymail.com).
 Il crée à distance votre église et le compte de votre administrateur.</li>
@@ -135,8 +135,7 @@ Sans abonnement, l'application reste consultable mais plus aucune saisie n'est p
 <li><strong>Mises à jour</strong> : elles sont proposées automatiquement dans l'application ; un administrateur
 les valide.</li>
 </ol>
-<hr />
-<h2 id="besoin-daide-">Besoin d'aide ?</h2>
+<hr /></section><section class="carte"><h2 id="besoin-daide-">Besoin d'aide ?</h2>
 <p>Écrivez à <strong>benitossavi@ymail.com</strong> en indiquant :</p>
 <ul>
 <li>le mode d'installation (1 ou 2) ;</li>
@@ -144,9 +143,8 @@ les valide.</li>
 <li>une <strong>photo ou capture</strong> du message d'erreur.</li>
 </ul>
 <p>Ne communiquez jamais vos mots de passe (PostgreSQL, Tailscale, comptes de l'application) par
-e-mail ou par WhatsApp.</p>
-
-</article></main>
+e-mail ou par WhatsApp.</p></section>
+</main>
 <footer>EgliseApp — Benoît TOSSAVI · <a href="mailto:benitossavi@ymail.com">benitossavi@ymail.com</a> · <a href="https://benitossavi.github.io/egliseapp/">Site d'EgliseApp</a></footer>
 <script>
 document.querySelectorAll('pre').forEach(function(p){

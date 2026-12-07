@@ -3,50 +3,52 @@
 <title>EgliseApp — Guide 1 — PC de l&#x27;église + Tailscale Funnel</title>
 <meta name="description" content="Installer EgliseApp, application de gestion d'église : guides et téléchargements.">
 <style>
-:root{--bleu:#13235b;--bleu2:#1f3a93;--or:#c9a227;--fond:#f5f6fa;--texte:#1d2233;--gris:#5b6275;--bord:#dde1ea}
+:root{--entete:#00008b;--bandeau:#8288f2;--fond:#111827;--carte:#1f2937;--bord:#374151;--accent:#8b8ff7;--texte:#e5e7eb;--doux:#9ca3af}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6}
-header{background:var(--bleu);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.barre{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px;flex-wrap:wrap}
-.marque{font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:.3px}
-.marque span{color:var(--or)}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-nav a{color:#dfe5ff;text-decoration:none;padding:7px 14px;border-radius:6px;font-size:.95rem}
-nav a:hover{background:rgba(255,255,255,.1);color:#fff}
-nav a.actif{background:var(--or);color:var(--bleu);font-weight:600}
-main{max-width:1100px;margin:28px auto;padding:0 20px}
-article{background:#fff;border:1px solid var(--bord);border-radius:10px;padding:32px 40px;box-shadow:0 2px 10px rgba(19,35,91,.06)}
-h1{color:var(--bleu);font-size:2rem;margin-top:0;border-bottom:3px solid var(--or);padding-bottom:10px}
-h2{color:var(--bleu2);margin-top:2.2em;padding-bottom:6px;border-bottom:1px solid var(--bord);scroll-margin-top:80px}
-h3{color:var(--bleu);scroll-margin-top:80px}
-a{color:var(--bleu2)}
-table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.95rem;display:block;overflow-x:auto}
-th{background:var(--bleu);color:#fff;text-align:left}
-th,td{border:1px solid var(--bord);padding:9px 12px;vertical-align:top}
-tr:nth-child(even) td{background:#f8f9fc}
-code{background:#eef1f8;padding:2px 6px;border-radius:4px;font-size:.9em;font-family:Consolas,"Courier New",monospace}
-pre{background:#0f1730;color:#e8ecff;padding:14px 18px;border-radius:8px;overflow-x:auto;position:relative}
-pre code{background:none;padding:0;color:inherit;font-size:.92em}
-.copier{position:absolute;top:8px;right:8px;background:var(--or);color:var(--bleu);border:0;border-radius:5px;padding:4px 10px;font-size:.8rem;cursor:pointer;font-weight:600}
-blockquote{margin:1em 0;padding:10px 18px;background:#fff8e1;border-left:5px solid var(--or);border-radius:4px}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--fond);color:var(--texte);line-height:1.65}
+header{background:var(--entete);position:sticky;top:0;z-index:10}
+.barre{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem}
+.marque img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.actif{background:rgba(255,255,255,.18);font-weight:600}
+.bandeau{background:var(--bandeau);color:#fff;text-align:center;padding:42px 16px 40px}
+.bandeau h1{margin:0;font-size:2rem;font-weight:700}
+.bandeau p{margin:12px 0 0;opacity:.95}
+main{max-width:860px;margin:24px auto;padding:0 16px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:22px 24px;margin-bottom:18px}
+.carte h2{color:var(--accent);margin:0 0 14px;font-size:1.3rem;scroll-margin-top:80px}
+.carte h3{color:#c7c9fb;margin:1.4em 0 .5em;font-size:1.05rem;scroll-margin-top:80px}
+a{color:var(--accent)}
+strong{color:#fff}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.93rem;display:block;overflow-x:auto}
+th{background:#2b3548;color:#fff;text-align:left}
+th,td{border:1px solid var(--bord);padding:8px 11px;vertical-align:top}
+code{background:#111827;color:#c7c9fb;padding:2px 6px;border-radius:4px;font-size:.88em;font-family:Consolas,"Courier New",monospace}
+pre{background:#0b1220;border:1px solid var(--bord);padding:14px 16px;border-radius:8px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;color:#e5e7eb;font-size:.9em}
+.copier{position:absolute;top:8px;right:8px;background:var(--accent);color:#fff;border:0;border-radius:5px;padding:3px 10px;font-size:.8rem;cursor:pointer}
+blockquote{margin:1em 0;padding:8px 16px;background:#1a2233;border-left:4px solid var(--accent);border-radius:4px}
 blockquote p{margin:.3em 0}
-hr{border:0;border-top:1px solid var(--bord);margin:2em 0}
-footer{text-align:center;color:var(--gris);font-size:.9rem;padding:24px 20px 40px}
-@media (max-width:700px){article{padding:20px 18px}h1{font-size:1.5rem}nav{margin-left:0}}
+hr{display:none}
+li{margin:.2em 0}
+footer{text-align:center;color:var(--doux);font-size:.88rem;padding:10px 16px 36px}
+@media (max-width:640px){.bandeau h1{font-size:1.5rem}nav{margin-left:0}}
 </style></head>
 <body>
-<header><div class="barre"><a class="marque" href="index.html">Eglise<span>App</span> · Installation</a><nav><a href="index.html" class="">Accueil</a><a href="guide-1.html" class="actif">Guide 1 — PC + Tailscale</a><a href="guide-2.html" class="">Guide 2 — Serveur loué</a><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest" class="">Téléchargements</a></nav></div></header>
-<main><article>
-<h1>Guide 1 — Installer EgliseApp sur un PC de l'église (Tailscale Funnel)</h1>
-<p>Dans ce mode, <strong>un PC Windows de l'église sert de serveur</strong>. L'application y est installée avec
+<header><div class="barre"><a class="marque" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'">EgliseApp</a><nav><a href="index.html" class="">Accueil</a><a href="guide-1.html" class="actif">Guide 1</a><a href="guide-2.html" class="">Guide 2</a><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest" class="">Téléchargements</a></nav></div></header>
+<div class="bandeau"><h1>Guide 1 — Installer EgliseApp sur un PC de l&#x27;église (Tailscale Funnel)</h1><p>Mode 1 — sur un PC Windows de l&#x27;église, accessible par Internet</p></div>
+<main>
+<section class="carte"><p>Dans ce mode, <strong>un PC Windows de l'église sert de serveur</strong>. L'application y est installée avec
 sa base de données. Grâce à <strong>Tailscale Funnel</strong> (gratuit), elle devient accessible depuis
 Internet, en HTTPS, à une adresse du type :</p>
 <pre><code>https://egliseapp-secretariat.tail1234.ts.net
 </code></pre>
 <p>Tous les autres appareils (téléphones, tablettes, autres PC) l'ouvrent avec un simple navigateur.</p>
 <p><a href="index.html">← Retour à l'accueil</a></p>
-<hr />
-<h2 id="sommaire">Sommaire</h2>
+<hr /></section><section class="carte"><h2 id="sommaire">Sommaire</h2>
 <ol>
 <li><a href="#1-ce-quil-vous-faut">Ce qu'il vous faut</a></li>
 <li><a href="#2-pr%C3%A9parer-le-pc">Préparer le PC</a></li>
@@ -58,8 +60,7 @@ Internet, en HTTPS, à une adresse du type :</p>
 <li><a href="#8-au-quotidien">Au quotidien</a></li>
 <li><a href="#9-en-cas-de-probl%C3%A8me">En cas de problème</a></li>
 </ol>
-<hr />
-<h2 id="1-ce-quil-vous-faut">1. Ce qu'il vous faut</h2>
+<hr /></section><section class="carte"><h2 id="1-ce-quil-vous-faut">1. Ce qu'il vous faut</h2>
 <table>
 <thead>
 <tr>
@@ -95,8 +96,7 @@ Internet, en HTTPS, à une adresse du type :</p>
 lorsqu'il est <strong>allumé</strong> et <strong>connecté à Internet</strong>. Choisissez un PC qui reste allumé pendant
 les heures d'utilisation (secrétariat, bureau du pasteur…).</p>
 </blockquote>
-<hr />
-<h2 id="2-préparer-le-pc">2. Préparer le PC</h2>
+<hr /></section><section class="carte"><h2 id="2-préparer-le-pc">2. Préparer le PC</h2>
 <ol>
 <li>
 <p><strong>Empêchez la mise en veille</strong> :
@@ -119,16 +119,14 @@ les heures d'utilisation (secrétariat, bureau du pasteur…).</p>
 sur la base (sauvegarde, restauration, assistance).</p>
 </li>
 </ol>
-<hr />
-<h2 id="3-télécharger-le-setup">3. Télécharger le setup</h2>
+<hr /></section><section class="carte"><h2 id="3-télécharger-le-setup">3. Télécharger le setup</h2>
 <ol>
 <li>Ouvrez la page
 <strong><a href="https://github.com/benitossavi/egliseapp-installation/releases/latest">Téléchargements (dernière version)</a></strong>.</li>
 <li>Dans <strong>Assets</strong>, cliquez sur <strong><code>Setup_EgliseApp_&lt;version&gt;.exe</code></strong>.</li>
 <li>Enregistrez le fichier (dans <em>Téléchargements</em>, par exemple).</li>
 </ol>
-<hr />
-<h2 id="4-lancer-linstallation">4. Lancer l'installation</h2>
+<hr /></section><section class="carte"><h2 id="4-lancer-linstallation">4. Lancer l'installation</h2>
 <ol>
 <li>Faites un <strong>clic droit</strong> sur <code>Setup_EgliseApp_&lt;version&gt;.exe</code> → <strong>Exécuter en tant
 qu'administrateur</strong>.</li>
@@ -164,8 +162,7 @@ et saisissez-le deux fois ;</li>
 </ul>
 <p>Cette étape peut durer <strong>10 à 20 minutes</strong>. Ne fermez pas la fenêtre. Si Windows demande de
 redémarrer, acceptez : l'installation reprend ensuite d'elle-même.</p>
-<hr />
-<h2 id="5-connecter-laccès-internet-tailscale">5. Connecter l'accès Internet (Tailscale)</h2>
+<hr /></section><section class="carte"><h2 id="5-connecter-laccès-internet-tailscale">5. Connecter l'accès Internet (Tailscale)</h2>
 <p>Vers la fin de l'installation, un message annonce l'ouverture du navigateur.</p>
 <ol>
 <li>Le navigateur s'ouvre sur <strong>Tailscale</strong>.</li>
@@ -183,8 +180,7 @@ compte de l'église : acceptez-les (<strong>Enable</strong>, <strong>Approve</st
 <li>Revenez à la fenêtre du setup : elle continue toute seule.</li>
 </ol>
 <p>Vous avez <strong>15 minutes</strong> pour terminer la connexion dans le navigateur.</p>
-<hr />
-<h2 id="6-fin-de-linstallation">6. Fin de l'installation</h2>
+<hr /></section><section class="carte"><h2 id="6-fin-de-linstallation">6. Fin de l'installation</h2>
 <p>La dernière page du setup affiche :</p>
 <ul>
 <li>l'<strong>adresse Internet</strong> de votre application (<code>https://….ts.net</code>) ;</li>
@@ -199,8 +195,7 @@ vous en aurez besoin à l'étape suivante.</p>
 <p>L'adresse HTTPS peut mettre <strong>quelques minutes</strong> à répondre la toute première fois, le temps
 que le certificat de sécurité soit créé.</p>
 </blockquote>
-<hr />
-<h2 id="7-premier-accès">7. Premier accès</h2>
+<hr /></section><section class="carte"><h2 id="7-premier-accès">7. Premier accès</h2>
 <ol>
 <li><strong>Envoyez l'adresse Internet</strong> de votre application à l'éditeur : <strong>benitossavi@ymail.com</strong>.</li>
 <li>L'éditeur s'y connecte à distance et crée :
@@ -216,8 +211,7 @@ utilisateurs : chaque compte est lié à un membre de l'église.</li>
 </ol>
 <p><strong>Période d'essai et abonnement</strong> : l'application est utilisable gratuitement pendant la période
 d'essai. L'abonnement se paie ensuite en ligne depuis <strong>Paramètres &gt; Abonnement</strong>.</p>
-<hr />
-<h2 id="8-au-quotidien">8. Au quotidien</h2>
+<hr /></section><section class="carte"><h2 id="8-au-quotidien">8. Au quotidien</h2>
 <h3 id="ouvrir-lapplication">Ouvrir l'application</h3>
 <ul>
 <li>Sur <strong>n'importe quel appareil</strong> : ouvrez l'adresse <code>https://….ts.net</code> dans le navigateur.</li>
@@ -238,8 +232,7 @@ allumé, dans <code>C:\EgliseApp\Deploiement\Sauvegardes</code>.</li>
 <h3 id="mises-à-jour">Mises à jour</h3>
 <p>Les nouvelles versions sont <strong>proposées dans l'application</strong>. Un administrateur les valide ;
 elles s'installent ensuite toutes seules, avec une sauvegarde préalable de la base.</p>
-<hr />
-<h2 id="9-en-cas-de-problème">9. En cas de problème</h2>
+<hr /></section><section class="carte"><h2 id="9-en-cas-de-problème">9. En cas de problème</h2>
 <table>
 <thead>
 <tr>
@@ -288,9 +281,8 @@ elles s'installent ensuite toutes seules, avec une sauvegarde préalable de la b
 </table>
 <p>Pour toute autre difficulté, écrivez à <strong>benitossavi@ymail.com</strong> avec une <strong>capture du message</strong>
 et l'<strong>étape</strong> concernée. Ne transmettez jamais vos mots de passe.</p>
-<p><a href="index.html">← Retour à l'accueil</a></p>
-
-</article></main>
+<p><a href="index.html">← Retour à l'accueil</a></p></section>
+</main>
 <footer>EgliseApp — Benoît TOSSAVI · <a href="mailto:benitossavi@ymail.com">benitossavi@ymail.com</a> · <a href="https://benitossavi.github.io/egliseapp/">Site d'EgliseApp</a></footer>
 <script>
 document.querySelectorAll('pre').forEach(function(p){

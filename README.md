@@ -22,7 +22,7 @@ EgliseApp elle-même, sans déplacement de l'éditeur.
 | Disponibilité | Seulement quand le PC est allumé et connecté | 24 h/24 |
 | Compétences | Savoir lancer un programme d'installation | Savoir copier-coller des commandes (guidé pas à pas) |
 | Durée | 30 à 45 minutes | 45 à 60 minutes, + délai du nom de domaine |
-| Guide | **[Guide 1](guides/1-installation-windows-tailscale-funnel.md)** | **[Guide 2](guides/2-hebergement-vps-linux.md)** |
+| Guide | **[Guide 1](https://benitossavi.github.io/egliseapp-installation/guide-1.html)** | **[Guide 2](https://benitossavi.github.io/egliseapp-installation/guide-2.html)** |
 
 **En résumé :** pour commencer simplement, choisissez le **mode 1**. Si l'application doit être
 accessible à tout moment, ou si plusieurs églises l'utilisent, choisissez le **mode 2**.
